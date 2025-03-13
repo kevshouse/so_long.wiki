@@ -87,7 +87,7 @@ Pair each .c file with a .h (e.g., state.h, input.h) for clear interfaces
 
 Maintenance Tips:
 Central Game Struct
-```
+
 ```c
 
 // game.h
