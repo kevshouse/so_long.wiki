@@ -5,35 +5,37 @@ Let's implement this in a clean modular way while preserving your movement logic
 
 ```bash
 functionality:
-
-│
-├── so_long.h
+so_long/
 │
 ├── Makefile
 │
-├── so_long.h
-│
 ├── maps/
-│    └ map.ber
+│    └── map.ber
+│
+├── includes/
+│    └── so_long.h
 │
 ├── src/
-│    ├── game/          # Core game logic
-│    │   ├── state.c    # Game state management (keys, player position, etc.)
-│    │   ├── logic.c    # Game rules and win/lose conditions
-│    │   └── game.h      
-│    ├── events/        # Input handling
-│    │   ├── input.c    # Key press/release handlers
-│    │   ├── hooks.c    # MLX hook setup and management
-│    │   └── events.h 
-│    ├── graphics/      # Rendering
-│    │   ├── draw.c     # Map and sprite drawing
-│    │   ├── assets.c   # Texture loading/management
-│    │   └── graphics.h 
-     └── shapes/         # Shared functionality
-         ├── shapes.h  # Math/utils functions   
-         ├── square.c  # Math/utils functions
-         └── errors.c   # Error handling/cleanup
-
+│    ├── game/               # Core game logic
+│    │   ├── state.c         # Game state management (keys, player position, etc.)
+│    │   ├── logic.c         # Game rules and win/lose conditions
+│    │   └── game.h          # Game-specific structures and prototypes
+│    ├── events/             # Input handling
+│    │   ├── input.c         # Key press/release handlers
+│    │   ├── hooks.c         # MLX hook setup and management
+│    │   └── events.h        # Event-related structures and prototypes
+│    ├── graphics/           # Rendering
+│    │   ├── draw.c          # Map and sprite drawing
+│    │   ├── assets.c        # Texture loading/management
+│    │   └── graphics.h      # Graphics-related structures and prototypes
+│    ├── shapes/             # Geometric shapes and utilities
+│    │   ├── square.c        # Square-related functions
+│    │   └── shapes.h        # Shape-related structures and prototypes
+│    └── utils/              # Utility functions
+│        ├── errors.c        # Error handling/cleanup
+│        └── utils.h         # Utility function prototypes
+│
+└── README.md                # Project documentation
 ```
 
 1. shapes/shapes.h
