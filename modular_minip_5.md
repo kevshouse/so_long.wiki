@@ -1,4 +1,40 @@
-Let's implement this in a clean modular way while preserving your movement logic. Here's how to properly integrate the move_square() functionality:
+Let's implement this in a clean modular way while preserving your movement logic. Here's how to properly integrate the move_square() │
+
+
+
+
+
+functionality:
+
+│
+├── so_long.h
+│
+├── Makefile
+│
+├── so_long.h
+│
+├── maps/
+│    └ map.ber
+│
+├── src/
+│    ├── game/          # Core game logic
+│    │   ├── state.c    # Game state management (keys, player position, etc.)
+│    │   ├── logic.c    # Game rules and win/lose conditions
+│    │   └── game.h      
+│    ├── events/        # Input handling
+│    │   ├── input.c    # Key press/release handlers
+│    │   ├── hooks.c    # MLX hook setup and management
+│    │   └── events.h 
+│    ├── graphics/      # Rendering
+│    │   ├── draw.c     # Map and sprite drawing
+│    │   ├── assets.c   # Texture loading/management
+│    │   └── graphics.h 
+     └── shapes/         # Shared functionality
+         ├── shapes.h  # Math/utils functions   
+         ├── square.c  # Math/utils functions
+         └── errors.c   # Error handling/cleanup
+
+
 
 1. shapes/shapes.h
 
