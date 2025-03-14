@@ -3,7 +3,7 @@ Let's implement this in a clean modular way while preserving your movement logic
 
 
 
-
+```bash
 functionality:
 
 │
@@ -34,7 +34,7 @@ functionality:
          ├── square.c  # Math/utils functions
          └── errors.c   # Error handling/cleanup
 
-
+```
 
 1. shapes/shapes.h
 
