@@ -2,6 +2,7 @@
 * [MiniLibX Primer](https://github.com/kevshouse/so_long/wiki/minilibx-Primer)
 * [Collision Detection in Computer Games](https://github.com/kevshouse/so_long/wiki/Collision-Detection)
 * [Double Buffering for Speed and Silkiness](https://github.com/kevshouse/so_long/wiki/minilibx-Back-Buffering)
+* [Don't write one big mess of a program that is hard to debug, write a modular cock-up instead!](https://github.com/kevshouse/so_long/wiki/Modules-and-maintainability)
 
 * Day umpteen
 * Day umpteen and one
