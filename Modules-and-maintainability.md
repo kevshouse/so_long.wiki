@@ -121,3 +121,4 @@ In header files, clearly comment public functions:
 ```
 int state_update_player(t_game_state *state, t_map *map);
 This structure maintains simplicity while allowing growth - crucial for School 42 projects that often start small but need to handle unexpected requirements. The key is to find the sweet spot between over-engineering and messy code.
+[Modular minip Version 5](https://github.com/kevshouse/so_long/wiki/modular_minip_5)
