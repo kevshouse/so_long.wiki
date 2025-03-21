@@ -2,3 +2,4 @@
 *
 * Day umpteen
 * Day umpteen and one
+* [DevDiary Friday March 21st 2025](https://github.com/kevshouse/so_long/wiki/Dev-diary-Friday-March-21) 
