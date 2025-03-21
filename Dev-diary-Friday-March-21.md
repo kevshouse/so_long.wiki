@@ -119,3 +119,118 @@ After applying these fixes, recompile the project to resolve the linker errors.
 Running the so_long binary executable presents the user with a blank black window.
 ![image](https://github.com/user-attachments/assets/93c7d36a-e9d6-4f9b-a7cc-9d63cd58a116)
 ### As far as I can tell, any keyboard press will cause the window to close.
+# Using DeepSeek as a Static Analyser
+
+The issue arises because the squares aren't fully drawn, and the Expose event isn't handled to trigger rendering. Here's how to fix it:
+
+Fix square drawing: The current code only draws corner pixels. Use line-drawing functions to connect the corners.
+
+Handle Expose event: Add an expose hook to redraw when the window is resized or needs refresh.
+
+Initial render call: Trigger render_frame once after initialization.
+
+Here are the necessary changes:
+
+Step 1: Update draw_square to draw lines between corners
+
+```c
+
+void draw_square(t_game *game, t_square *square, int color)
+{
+    // Draw lines between all four corners
+    draw_line(game, square->tl.x, square->tl.y, square->tr.x, square->tr.y, color);
+    draw_line(game, square->tr.x, square->tr.y, square->br.x, square->br.y, color);
+    draw_line(game, square->br.x, square->br.y, square->bl.x, square->bl.y, color);
+    draw_line(game, square->bl.x, square->bl.y, square->tl.x, square->tl.y, color);
+}
+```
+Add line-drawing function (Bresenham's algorithm implementation):
+
+```c
+
+void draw_line(t_game *game, int x0, int y0, int x1, int y1, int color)
+{
+    int dx = abs(x1 - x0);
+    int dy = -abs(y1 - y0);
+    int sx = x0 < x1 ? 1 : -1;
+    int sy = y0 < y1 ? 1 : -1;
+    int err = dx + dy;
+    
+    while (1) 
+    {
+        mlx_pixel_put(game->mlx, game->win, x0, y0, color);
+        if (x0 == x1 && y0 == y1) break;
+        int e2 = 2 * err;
+        if (e2 >= dy) 
+        {
+            err += dy;
+            x0 += sx;
+        }
+        if (e2 <= dx) 
+        {
+            err += dx;
+            y0 += sy;
+        }
+    }
+}
+```
+Step 2: Modify setup_hooks to handle Expose events:
+
+```c
+
+void setup_hooks(t_game *game)
+{
+    mlx_hook(game->win, KeyPress, KeyPressMask, handle_input, game);
+    mlx_hook(game->win, DestroyNotify, StructureNotifyMask, close_game, game);
+    mlx_expose_hook(game->win, (void *)render_frame, game); // Add expose hook
+}
+```
+Step 3: Call render_frame after initialization in main:
+
+```c
+
+int main(void)
+{
+    t_game game;
+    init_game(&game);
+    setup_hooks(&game);
+    render_frame(&game); // Initial render
+    mlx_loop(game.mlx);
+    return 0;
+}
+```
+Step 4: Remove incorrect expose hook in move_square:
+
+```c
+
+void move_square(t_square *square, int keycode, t_game *game)
+{
+    // ... (movement calculations)
+    
+    // Remove this line:
+    // mlx_expose_hook(game->win, mlx_expose_hook, game);
+    
+    render_frame(game); // Directly trigger redraw after movement
+}
+```
+Additional fixes needed:
+
+Add the line-drawing function prototype to your headers:
+
+```c
+
+void draw_line(t_game *game, int x0, int y0, int x1, int y1, int color);
+```
+Ensure buffer clearing and dolphin drawing work correctly (verify image loading).
+
+These changes will:
+
+Draw complete squares using lines
+
+Handle window expose events properly
+
+Ensure initial rendering occurs
+
+Remove incorrect event handling in movement
+
+The window should now show two squares (one red, one green) that can be moved with arrow/WASD keys, and the dolphin image if properly loaded. 
