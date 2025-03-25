@@ -73,11 +73,12 @@ int main() {
 }
 ```
 ### Summary
-**Initial Validation:** 
+1. Initial Validation: 
     * Perform all checks at the start of the game.
     * Path Checking:
       * Validate the path once during initialization.
-    * Dynamic Changes: 
-      * If the map changes during gameplay, consider revalidating the path as needed.
-    * Gameplay Logic: Ensure that the game logic enforces the rules regarding reaching the exit after collecting items.
+2. Dynamic Changes: 
+    * If the map changes during gameplay, consider revalidating the path as needed.
+    * Gameplay Logic:
+      * Ensure that the game logic enforces the rules regarding reaching the exit after collecting items.
 This approach keeps your game efficient and ensures that the player has a valid map to play on from the start.
