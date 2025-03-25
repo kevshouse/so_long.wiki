@@ -1,6 +1,6 @@
 You
 
-Does the code need to keep checking the availability of an exit path or is just a function that we do at game initialisation?
+_Does the code need to keep checking the availability of an exit path or is just a function that we do at game initialisation?_
 
 BLACKBOXAI
 
