@@ -36,7 +36,8 @@ Let's break down your So_long project into structured components and provide a s
   *  Dynamically allocate a char ** (double pointer) to represent rows/columns.
 Example structure:
 ```c
-typedef struct s_map {
+typedef struct s_map
+{
     char    **grid;
     int     width;
     int     height;
@@ -69,83 +70,86 @@ Use flood fill algorithms (BFS/DFS) to verify:
 A valid path exists from P to E.
 All C items are reachable from P.
 Example approach:
-c
+```c
 Run
 Copy code
-void flood_fill(t_map *map, int x, int y, int visited[][map->width]) {
+void flood_fill(t_map *map, int x, int y, int visited[][map->width])
+{
     // Mark current cell as visited
     // Recursively check adjacent cells (up, down, left, right)
     // Ensure walls (`1`) and visited cells are skipped
 }
-3. Data Structure Design
+```
+### 3. Data Structure Design
 Recommendation: Use a struct to store all game state data for easy access.
 
-c
-Run
-Copy code
-typedef struct s_game {
+```c
+
+typedef struct s_game
+{
     t_map   map;
     void    *mlx;       // MiniLibX context
     void    *window;    // Game window
     int     moves;      // Player move count
     int     collected;  // Collected items
 } t_game;
-4. Game Integration
+```
+### 4. Game Integration
 Objective: Use the validated map in the game loop.
 
-Steps:
-Initialize Game State
-
-Load textures for 0, 1, C, E, P using MiniLibX.
-Set initial player position from map.player_x and map.player_y.
-Render the Map
-
-Loop through map.grid and draw corresponding sprites.
-Movement and Updates
-
-Modify map.grid when the player moves (e.g., replace P with 0).
-Track collected items and check win condition (all C collected + reach E).
-5. Enemies (Optional)
+#### Steps:
+    1. Initialize Game State
+    2. Load textures for 0, 1, C, E, P using MiniLibX.
+    3. Set initial player position from map.player_x and map.player_y.
+    4. Render the Map
+    5. Loop through map.grid and draw corresponding sprites.
+    6. Movement and Updates
+    7. Modify map.grid when the player moves (e.g., replace P with 0).
+    8. Track collected items and check win condition (all C collected + reach E).
+### 5. Enemies (Optional)
 If your project includes enemies:
 
 Add M (monster) to valid characters.
 Implement enemy AI (e.g., patrol or chase player).
 Store enemy positions in a linked list:
-c
-Run
-Copy code
-typedef struct s_enemy {
+```c
+typedef struct s_enemy
+{
     int x;
     int y;
     struct s_enemy *next;
 } t_enemy;
-6. Code Organization
+```
+### 6. Code Organization
 Separate Functions into Modules:
 
-map_parser.c: File reading and validation.
-pathfinding.c: BFS/DFS implementation.
-game_utils.c: Player movement, rendering, and win/lose checks.
+**map_parser.c:** File reading and validation.
+**pathfinding.c:** BFS/DFS implementation.
+**game_utils.c:** Player movement, rendering, and win/lose checks.
 Sample Workflow:
-
-c
-Run
-Copy code
+```c
 t_game game;
 parse_map("map1.ber", &game.map);
 validate_map(&game.map);
 init_game(&game); // MiniLibX setup
 mlx_loop_hook(game.mlx, render_frame, &game);
 mlx_loop(game.mlx);
-7. Testing Tips
+```
+### 7. Testing Tips
 Test edge cases: minimum map size (e.g., 3x3), maps with no valid path.
 Use Valgrind to check memory leaks.
 Example valid map:
-Run
-Copy code
+```
 11111
 1PEC1
 11111
-8. Resources
-Flood Fill Algorithm: Lodev BFS Tutorial
-MiniLibX Docs: 42 Docs
-By following this structure, you'll ensure a clean, modular, and efficient implementation. Start with parsing/validation before moving to graphics. Let me know if you need clarification on any step!
+```
+### 8. Resources
+* Flood Fill Algorithm: Lodev BFS Tutorial
+* MiniLibX Docs: 42 Docs
+* By following this structure, you'll ensure a clean, modular, and efficient implementation.
+  * Start with parsing/validation before moving to graphics.
+
+***
+
+_Let me know if you need clarification on any step!_
