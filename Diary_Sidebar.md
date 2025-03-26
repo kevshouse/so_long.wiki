@@ -6,4 +6,5 @@
 
 * Day umpteen [The Map File](https://github.com/kevshouse/so_long/wiki/The-Map-File)
 * Day umpteen and one
-* [DevDiary Friday March 21st 2025](https://github.com/kevshouse/so_long/wiki/Dev-diary-Friday-March-21) 
+* [DevDiary Friday March 21st 2025](https://github.com/kevshouse/so_long/wiki/Dev-diary-Friday-March-21)
+* [Working with Maps](https://github.com/kevshouse/so_long/wiki/Loading-and-Validating-Maps-in-a-modular-fashion)
