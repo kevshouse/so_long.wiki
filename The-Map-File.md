@@ -82,3 +82,5 @@ int main() {
     * Gameplay Logic:
       * Ensure that the game logic enforces the rules regarding reaching the exit after collecting items.
 This approach keeps your game efficient and ensures that the player has a valid map to play on from the start.
+
+[More Map Chat here. Here, there be dragons!](https://github.com/kevshouse/so_long/wiki/Loading-and-Validating-Maps-in-a-modular-fashion)
